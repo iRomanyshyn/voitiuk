@@ -20,6 +20,8 @@ permalink: /sitemap.xml
     {% if modified_at %}<lastmod>{{ modified_at | date_to_xmlschema }}</lastmod>{% endif %}
     {% if item.alternate_en %}<xhtml:link rel="alternate" hreflang="en" href="{{ item.alternate_en | absolute_url }}" />{% endif %}
     {% if item.alternate_uk %}<xhtml:link rel="alternate" hreflang="uk" href="{{ item.alternate_uk | absolute_url }}" />{% endif %}
+    {% assign alternate_default = item.alternate_default | default: item.alternate_en %}
+    {% if alternate_default %}<xhtml:link rel="alternate" hreflang="x-default" href="{{ alternate_default | absolute_url }}" />{% endif %}
     {% if item.work_id %}
       {% assign sitemap_work = site.data.works | where: 'id', item.work_id | first %}
       {% if sitemap_work %}

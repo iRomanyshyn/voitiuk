@@ -7,4 +7,5 @@ description: "Офіційний сайт художниці-графіка Ан
 permalink: /uk/
 alternate_en: /en/
 alternate_uk: /uk/
+alternate_default: /
 ---

@@ -7,4 +7,5 @@ description: "Official website of Ukrainian printmaker and graphic artist Anna V
 permalink: /en/
 alternate_en: /en/
 alternate_uk: /uk/
+alternate_default: /
 ---

@@ -38,7 +38,8 @@
     <link rel="canonical" href="{{ canonical_path | absolute_url }}">
     {% if page.alternate_en %}<link rel="alternate" hreflang="en" href="{{ page.alternate_en | absolute_url }}">{% endif %}
     {% if page.alternate_uk %}<link rel="alternate" hreflang="uk" href="{{ page.alternate_uk | absolute_url }}">{% endif %}
-    {% if page.alternate_en %}<link rel="alternate" hreflang="x-default" href="{{ page.alternate_en | absolute_url }}">{% endif %}
+    {% assign alternate_default = page.alternate_default | default: page.alternate_en %}
+    {% if alternate_default %}<link rel="alternate" hreflang="x-default" href="{{ alternate_default | absolute_url }}">{% endif %}
     <meta property="og:type" content="{{ og_type }}">
     <meta property="og:site_name" content="Anna Voitiuk">
     <meta property="og:locale" content="{{ og_locale }}">

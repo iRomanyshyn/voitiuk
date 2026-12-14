@@ -585,6 +585,8 @@ JEKYLL_ENV=production bundle exec jekyll build
 
 У pull request GitHub Actions збирає сайт, перевіряє згенеровані сторінки й запускає Trunk для змінених workflow, YAML і `Gemfile.lock`. Повну перевірку цих файлів можна запустити локально командою `trunk check --all --no-fix --filter=actionlint,yamllint,osv-scanner`.
 
+Щопонеділка workflow `Audit Ruby dependencies` перевіряє весь `Gemfile.lock` через OSV-Scanner. Його також можна запустити вручну у вкладці Actions. Dependabot щотижня пропонує оновлення для GitHub Actions.
+
 Після push у `master` GitHub Actions збирає сайт і публікує його на GitHub Pages. Адреса продакшну задається в `_config.yml` та `CNAME`.
 
 ## Типові помилки

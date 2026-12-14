@@ -24,6 +24,8 @@ layout: base
 {% endif %}
 {% assign hero_technique = catalog.techniques[hero_work.technique] %}
 {% assign hero_image = full_images_base | append: hero_work.slug | append: image_extension %}
+{% assign hero_thumb = thumbs_base | append: hero_work.slug | append: image_extension %}
+{% assign hero_thumb_width = hero_work.thumb_size | first %}
 {% assign hero_width = hero_work.full_size | first %}
 {% assign hero_height = hero_work.full_size | last %}
 
@@ -40,7 +42,14 @@ layout: base
     {% for source_id in meta.source_ids %}{% include source-links.html source_id=source_id locale=locale label=t.source %}{% endfor %}
   </div>
   <figure class="exhibition-gallery-hero-art">
-    <img src="{{ hero_image }}" alt="{{ hero_work.title[locale] }}, {{ hero_technique.label[locale] }}, {{ hero_work.year }}, {{ artist }}" width="{{ hero_width }}" height="{{ hero_height }}" fetchpriority="high" decoding="async">
+    <img
+      src="{{ hero_thumb }}"
+      {% if hero_width > hero_thumb_width %}
+      srcset="{{ hero_thumb }} {{ hero_thumb_width }}w, {{ hero_image }} {{ hero_width }}w"
+      sizes="(max-width: 720px) calc(100vw - 64px), (max-width: 980px) 48vw, (max-width: 1400px) 45vw, 630px"
+      {% endif %}
+      alt="{{ hero_work.title[locale] }}, {{ hero_technique.label[locale] }}, {{ hero_work.year }}, {{ artist }}"
+      width="{{ hero_width }}" height="{{ hero_height }}" fetchpriority="high" decoding="async">
     <figcaption>{{ hero_work.title[locale] }} · {{ hero_technique.label[locale] }} · <span class="technique-code">{{ hero_technique.code }}</span></figcaption>
   </figure>
 </header>

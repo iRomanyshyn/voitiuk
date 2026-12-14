@@ -4,6 +4,7 @@
 require "cgi"
 require "date"
 require "pathname"
+require "rexml/document"
 require "set"
 require "uri"
 require "yaml"
@@ -11,6 +12,11 @@ require "yaml"
 ROOT = Pathname.new(__dir__).join("..").expand_path
 BUILD = ROOT.join("_site")
 CANONICAL_HOST = "voitiuk.com"
+SITEMAP_NAMESPACES = {
+  "sm" => "http://www.sitemaps.org/schemas/sitemap/0.9",
+  "xhtml" => "http://www.w3.org/1999/xhtml",
+  "image" => "http://www.google.com/schemas/sitemap-image/1.1"
+}.freeze
 ERRORS = []
 WARNINGS = []
 
@@ -158,6 +164,108 @@ def validate_internal_reference(reference, current_url, anchor_cache)
 
   decoded_fragment = CGI.unescape(fragment)
   error("Missing anchor ##{decoded_fragment} in #{target_url} (linked from #{current_url})") unless html_anchors(target, anchor_cache).include?(decoded_fragment)
+end
+
+def generated_xml(url)
+  path = resolve_built_file(url)
+  unless path
+    error("Missing generated XML #{url}")
+    return
+  end
+
+  REXML::Document.new(path.read(encoding: "UTF-8"))
+rescue REXML::ParseException => e
+  error("Invalid XML in #{url}: #{e.message.lines.first.strip}")
+  nil
+end
+
+def validate_xml_url(value, context, anchor_cache)
+  uri = URI.parse(value.to_s.strip)
+  if uri.is_a?(URI::HTTPS) && uri.host == CANONICAL_HOST && uri.userinfo.nil? && uri.query.nil? && uri.fragment.nil?
+    validate_internal_reference(uri.to_s, context, anchor_cache)
+    return uri.path.empty? ? "/" : uri.path
+  end
+
+  error("Expected an absolute site URL in #{context}, got #{value.inspect}")
+  nil
+rescue URI::InvalidURIError
+  error("Invalid URL #{value.inspect} in #{context}")
+  nil
+end
+
+def validate_sitemap(pages, anchor_cache)
+  sitemap_url = "/sitemap.xml"
+  xml = generated_xml(sitemap_url)
+  return unless xml
+  unless REXML::XPath.first(xml, "/sm:urlset", SITEMAP_NAMESPACES)
+    error("#{sitemap_url} is missing the sitemap urlset element")
+    return
+  end
+
+  expected = { "/" => { "en" => "/en/", "uk" => "/uk/", "x-default" => "/" } }
+  pages.each do |page|
+    next unless %w[en uk].include?(page["lang"]) && page["sitemap"] != false
+
+    expected[page.fetch("__url")] = {
+      "en" => page["alternate_en"],
+      "uk" => page["alternate_uk"],
+      "x-default" => page["alternate_default"] || page["alternate_en"]
+    }.compact.transform_values { |url| normalize_url(url) }
+  end
+
+  seen = Set.new
+  REXML::XPath.each(xml, "/sm:urlset/sm:url", SITEMAP_NAMESPACES) do |entry|
+    loc = REXML::XPath.first(entry, "sm:loc", SITEMAP_NAMESPACES)&.text
+    page_url = validate_xml_url(loc, sitemap_url, anchor_cache)
+    next unless page_url
+
+    error("Duplicate sitemap URL #{page_url}") unless seen.add?(page_url)
+    context = "#{sitemap_url} entry #{page_url}"
+    alternates = {}
+    REXML::XPath.each(entry, "xhtml:link[@rel='alternate']", SITEMAP_NAMESPACES) do |link|
+      language = link.attributes["hreflang"]
+      error("Duplicate hreflang #{language.inspect} in #{context}") if alternates.key?(language)
+      alternates[language] = validate_xml_url(link.attributes["href"], context, anchor_cache)
+    end
+    if expected.key?(page_url)
+      error("Incorrect hreflang links in #{context}: expected #{expected[page_url].inspect}, got #{alternates.inspect}") unless alternates == expected[page_url]
+    else
+      error("Unexpected URL #{page_url} in #{sitemap_url}")
+    end
+
+    REXML::XPath.each(entry, "image:image/image:loc", SITEMAP_NAMESPACES) do |image|
+      validate_internal_reference(image.text.to_s.strip, context, anchor_cache)
+    end
+  end
+  (expected.keys - seen.to_a).each { |url| error("Missing sitemap URL #{url}") }
+end
+
+def validate_publication_feed(locale, anchor_cache)
+  channel_url = "/#{locale}/publications/"
+  feed_url = "#{channel_url}feed.xml"
+  xml = generated_xml(feed_url)
+  return unless xml
+
+  channel = xml.elements["/rss/channel"]
+  unless channel && xml.root.attributes["version"] == "2.0"
+    error("#{feed_url} is missing the RSS 2.0 channel")
+    return
+  end
+
+  channel_path = validate_xml_url(channel.elements["link"]&.text, feed_url, anchor_cache)
+  error("#{feed_url} channel should point to #{channel_url}") unless channel_path == channel_url
+  self_link = REXML::XPath.first(channel, "atom:link[@rel='self']", "atom" => "http://www.w3.org/2005/Atom")
+  self_path = validate_xml_url(self_link&.attributes&.[]("href"), feed_url, anchor_cache)
+  error("#{feed_url} should link to itself") unless self_path == feed_url
+
+  channel.elements.each("item") do |item|
+    link = validate_xml_url(item.elements["link"]&.text, feed_url, anchor_cache)
+    guid = item.elements["guid"]
+    next unless guid && guid.attributes["isPermaLink"] != "false"
+
+    guid_url = validate_xml_url(guid.text, feed_url, anchor_cache)
+    error("RSS permalink GUID differs from the item link in #{feed_url}") unless guid_url == link
+  end
 end
 
 def localized_value?(value)
@@ -371,6 +479,8 @@ end
 validate_current_exhibitions(data["exhibitions"], today) if data["exhibitions"]
 
 anchor_cache = {}
+validate_sitemap(pages, anchor_cache)
+%w[en uk].each { |locale| validate_publication_feed(locale, anchor_cache) }
 
 security_path = BUILD.join(".well-known", "security.txt")
 if security_path.file?
