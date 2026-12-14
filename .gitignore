@@ -5,3 +5,5 @@ _site
 tmp/
 vendor/
 .bundle/
+# Share Trunk's configuration even when a clone has a local single-player exclusion.
+!/.trunk/

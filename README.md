@@ -583,6 +583,8 @@ JEKYLL_ENV=production bundle exec jekyll build
 9. Ручні номери джерел у статтях ідуть по порядку та відповідають `source_ids`.
 10. Перевірені маршрути: `/`, `/?choose=1`, `/en/`, `/uk/`, `/en/works/`, `/uk/works/`, обидві сторінки публікацій і актуальні виставки.
 
+У pull request GitHub Actions збирає сайт, перевіряє згенеровані сторінки й запускає Trunk для змінених workflow, YAML і `Gemfile.lock`. Повну перевірку цих файлів можна запустити локально командою `trunk check --all --no-fix --filter=actionlint,yamllint,osv-scanner`.
+
 Після push у `master` GitHub Actions збирає сайт і публікує його на GitHub Pages. Адреса продакшну задається в `_config.yml` та `CNAME`.
 
 ## Типові помилки
