@@ -74,6 +74,9 @@ layout: base
           <div>
             <h2 id="{{ series.id }}-title">{{ series.title[locale] }}</h2>
             <p>{{ series.description[locale] }}</p>
+            {% if series.technique_article_section %}
+              {% include technique-article-link.html locale=locale section=series.technique_article_section %}
+            {% endif %}
           </div>
         </header>
         <div class="exhibition-works-grid">

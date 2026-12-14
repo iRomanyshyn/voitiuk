@@ -191,7 +191,7 @@ h3 { font-size: 1.05rem; line-height: 1.35; }
 .exhibition-series { padding-block: clamp(86px, 11vw, 160px); scroll-margin-top: var(--anchor-offset); }
 .exhibition-series-header { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 30px; margin-bottom: clamp(46px, 6vw, 78px); padding-bottom: 34px; border-bottom: 1px solid var(--ink); }
 .exhibition-series-header h2 { margin-bottom: 16px; }
-.exhibition-series-header p:last-child { max-width: 700px; margin-bottom: 0; color: var(--muted); font-family: var(--serif); font-size: clamp(1.04rem, 1.4vw, 1.24rem); line-height: 1.55; }
+.exhibition-series-header > div > p { max-width: 700px; margin-bottom: 0; color: var(--muted); font-family: var(--serif); font-size: clamp(1.04rem, 1.4vw, 1.24rem); line-height: 1.55; }
 .exhibition-works-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(44px, 6vw, 86px) clamp(20px, 3vw, 42px); }
 .exhibition-work-card { min-width: 0; }
 .exhibition-work-image { width: 100%; min-height: 330px; display: grid; place-items: center; border: 0; background: var(--paper-bright); padding: clamp(10px, 1.5vw, 24px); cursor: zoom-in; overflow: hidden; }
@@ -300,6 +300,14 @@ h3 { font-size: 1.05rem; line-height: 1.35; }
 .artwork-verse blockquote span { display: block; }
 .artwork-verse-note { margin: 20px 0 0; color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
 .artwork-links { display: flex; align-items: center; justify-content: space-between; margin-top: 40px; }
+.technique-article-link { display: inline-block; margin-top: 18px; }
+.related-works { margin-top: clamp(48px, 7vw, 88px); }
+.related-works .related-works-grid { gap: clamp(24px, 4vw, 54px); }
+.related-work { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.related-work-image { display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; height: clamp(200px, 30vw, 380px); padding: 16px; background: var(--paper-bright); }
+.related-work-image img { max-height: 100%; width: auto; object-fit: contain; }
+.related-work-title { font-family: var(--serif); font-size: 1.45rem; }
+.related-work:hover .related-work-title { text-decoration: underline; text-underline-offset: 0.16em; }
 
 .lightbox { width: 100vw; max-width: none; height: 100vh; max-height: none; margin: 0; padding: 0; border: 0; background: #101110; color: white; }
 .lightbox::backdrop { background: #101110; }

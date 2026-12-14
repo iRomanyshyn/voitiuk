@@ -64,6 +64,8 @@ The process can be pictured in five stages:
 
 > The sheet is not individually “coloured in”. Ink is applied to the printing matrix, from which the impression is transferred under pressure.
 
+<span id="etching"></span>
+
 ## Etching: the needle draws, the mordant deepens
 
 For an etching, a metal plate is covered with an acid-resistant ground. The artist draws through it with a needle, exposing the metal wherever a line is wanted. The plate is then placed in a mordant, which acts only on the open areas and bites the drawing into the plate. Different biting times and successive stages can produce a wide range of lines.
@@ -73,6 +75,8 @@ The needle can move almost as freely as a pencil, but the final character of the
 The **ground** is not an ordinary household varnish but a coating formulated to adhere to metal, resist the etching solution and still open cleanly under a needle. Hard ground is used for a crisp line; soft ground remains slightly tacky and can receive the texture of fabric, paper or a drawing; stop-out varnish protects areas that have already been bitten during later stages. Traditional recipes used waxes, resins and asphaltum, while liquid and acrylic grounds are also available today.<sup><a href="#source-vam-what-is-print">[1]</a></sup>
 
 This is a small, specialist corner of the art-materials market. Ready-made grounds and stop-out varnishes come from a limited group of printmaking manufacturers rather than every general paint brand. The same is true of etching needles, scrapers, burnishers, mezzotint tools and presses. Some workshops therefore make their own grounds, but the formulation affects both the image and working safety, so the ingredients and safety information should never be a mystery.
+
+[Samurai Murchyk](/en/works/cat-samurai/) is an example of Anna Voitiuk’s etching.
 
 ### From nitric acid to ferric chloride
 
@@ -123,11 +127,15 @@ A **woodcut** is made on a block sawn lengthwise through the trunk, much like a 
 
 The grain can resist the tool, steer a line or unexpectedly splinter an edge. Rather than concealing this behaviour, woodcut often turns it into part of its language: hence its forceful black shapes, living contours and physical energy. European woodcuts on paper became widespread in the early fifteenth century in religious images, playing cards and books. Dürer showed that the process could do far more than transmit information, building complex dramatic worlds in relief. In Japan, multicolour printing from woodblocks became the foundation of *ukiyo-e*, the art of Hokusai and Hiroshige.<sup><a href="#source-vam-what-is-print">[1]</a></sup>
 
+<span id="wood-engraving"></span>
+
 ### Wood engraving: the burin works across the grain
 
 The broad phrase “engraving on wood” is sometimes used for both woodcut and **wood engraving**, but technically they are not quite the same. Wood engraving uses the dense end grain of a block — traditionally boxwood — and a burin related to the tool used for copper engraving. On this hard surface it can produce exceedingly fine white lines, cross-hatching and jewel-like detail. This made it especially important to book and periodical illustration in the eighteenth and nineteenth centuries.
 
 The shortest distinction is this: **woodcut is generally worked with knives and gouges on a plank-grain block; wood engraving with a burin on dense end grain**. Both print in relief, but one readily displays the character of wood while the other can rival metal engraving in precision.
+
+See Anna Voitiuk’s engravings on wood in the [Birds of Ukraine series](/en/exhibitions/red-book-2026/#birds-of-ukraine).
 
 ### Jacques Hnizdovsky: wood as an international language
 

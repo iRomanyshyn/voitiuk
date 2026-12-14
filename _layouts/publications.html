@@ -7,6 +7,7 @@ layout: base
 <header class="page-hero shell"><p class="eyebrow">{{ site_t.labels.bibliography }}</p><h1>{{ t.title }}</h1><p>{{ t.intro }}</p></header>
 <section class="section shell publication-section article-listing">
   <h2>{{ t.articles }}</h2>
+  <p><a class="text-link" href="/{{ locale }}/publications/feed.xml" type="application/rss+xml">{{ t.rss }}</a></p>
   {% for item in site.data.articles %}
     <article class="article-card">
       <a class="article-card-image{% if item.kind == 'video' %} article-card-image-video{% endif %}" href="{{ item.url[locale] }}"><img src="{{ item.image }}" alt="{{ item.image_alt[locale] | escape }}" width="{{ item.image_width }}" height="{{ item.image_height }}" loading="lazy" decoding="async">{% if item.kind == 'video' %}<span class="article-card-play" aria-hidden="true">▶</span>{% endif %}</a>

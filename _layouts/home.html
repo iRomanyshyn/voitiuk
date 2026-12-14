@@ -68,6 +68,19 @@ layout: base
   </section>
 {% endif %}
 
+{% assign online_exhibition = site.data.exhibitions.solo | where: 'featured_online', true | first %}
+{% if online_exhibition.page[locale] and online_exhibition.current != true %}
+  <section class="section section-tint" aria-labelledby="online-exhibition-title">
+    <div class="shell split-editorial">
+      <div><p class="eyebrow">{{ t.home.online_exhibition }}</p><h2 id="online-exhibition-title">{{ online_exhibition.title[locale] }}</h2></div>
+      <div class="prose">
+        <p>{{ online_exhibition.summary[locale] }}</p>
+        <a class="text-link" href="{{ online_exhibition.page[locale] }}">{{ t.home.online_exhibition_cta }} →</a>
+      </div>
+    </div>
+  </section>
+{% endif %}
+
 {% include etsy-promo.html locale=locale %}
 
 <section class="section shell" aria-labelledby="selected-works-title">

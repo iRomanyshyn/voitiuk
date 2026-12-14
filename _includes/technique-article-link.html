@@ -1,0 +1,2 @@
+{% assign technique_article = site.data.articles | where: 'id', 'printmaking-techniques' | first %}
+<a class="text-link technique-article-link" href="{{ technique_article.url[include.locale] }}#{{ include.section }}">{{ site.data.content[include.locale].works.technique_article }} →</a>

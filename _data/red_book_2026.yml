@@ -167,6 +167,7 @@ series:
         thumb_size: [947, 960]
 
   - id: "birds-of-ukraine"
+    technique_article_section: wood-engraving
     title: { uk: "Птахи України", en: "Birds of Ukraine" }
     description:
       uk: "Серія гравюр на дереві, у яких силуети птахів вибудувані ритмом чорного й білого."

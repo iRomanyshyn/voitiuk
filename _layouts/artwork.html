@@ -15,5 +15,24 @@ layout: base
   <dl class="artwork-meta"><div><dt>{% if locale == 'uk' %}Техніка{% else %}Technique{% endif %}</dt><dd>{% include technique.html work=work locale=locale %}</dd></div>{% if work.bookplate_for %}<div><dt>{% if locale == 'uk' %}Екслібрис для{% else %}Bookplate for{% endif %}</dt><dd>{{ work.bookplate_for[locale] }}</dd></div>{% endif %}{% if work.plate_size %}<div><dt>{% if locale == 'uk' %}Розмір зображення{% else %}Image size{% endif %}</dt><dd>{% if locale == 'uk' %}{{ work.plate_size | replace: ' cm', ' см' }}{% else %}{{ work.plate_size }}{% endif %}</dd></div>{% endif %}{% if work.edition %}<div><dt>{% if locale == 'uk' %}Тираж{% else %}Edition{% endif %}</dt><dd>{{ work.edition }}</dd></div>{% endif %}</dl>
   {% if work.description %}<div class="artwork-description"><p>{{ work.description[locale] }}</p></div>{% endif %}
   {% if work.verse %}<section class="artwork-verse"><blockquote><p>{% for line in work.verse[locale] %}<span>{{ line }}</span>{% endfor %}</p></blockquote>{% if work.verse_note %}<p class="artwork-verse-note">{{ work.verse_note[locale] }}</p>{% endif %}</section>{% endif %}
+  {% if work.technique_article_section %}
+    {% include technique-article-link.html locale=locale section=work.technique_article_section %}
+  {% endif %}
+  {% if work.related_work_ids.size > 0 %}
+  <section class="related-works" aria-labelledby="related-works-title">
+    <div class="section-heading compact"><h2 id="related-works-title">{{ t.related }}</h2></div>
+    <div class="two-columns related-works-grid">
+      {% for related_id in work.related_work_ids %}
+        {% assign related = site.data.works | where: 'id', related_id | first %}
+        {% if related %}
+          <a class="related-work" href="/{{ locale }}/works/{{ related.slug }}/">
+            <span class="related-work-image"><img src="{{ related.thumbnail }}" alt="" width="{{ related.thumbnail_width }}" height="{{ related.thumbnail_height }}" loading="lazy" decoding="async"></span>
+            <span class="related-work-title">{{ related.title[locale] }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
   <div class="artwork-links"><a class="button button-secondary" href="/{{ locale }}/works/">← {{ t.title }}</a>{% include source-links.html source_id=work.source_id locale=locale class='text-link' label=t.source %}</div>
 </article>

@@ -1,5 +1,6 @@
 - id: homage-to-goya
   slug: homage-to-goya
+  related_work_ids: [krysia, painted-fox]
   title:
     en: "Homage to Goya: Queen Krysia Meets Princess Amberly at Dnipro Riverside"
     uk: "Вшанування Гойї: королева Крися зустрічає принцесу Амберлі на березі Дніпра"
@@ -30,6 +31,7 @@
 
 - id: koza-dereza
   slug: koza-dereza
+  related_work_ids: [painted-fox, haste-makes-waste]
   title:
     en: "Koza-Dereza"
     uk: "Коза-дереза"
@@ -75,6 +77,7 @@
 
 - id: haste-makes-waste
   slug: haste-makes-waste
+  related_work_ids: [painted-fox, sightseeing-tour]
   title:
     en: "Haste makes waste"
     uk: "Haste makes waste"
@@ -101,6 +104,8 @@
 
 - id: painted-fox
   slug: painted-fox
+  related_work_ids: [koza-dereza, homage-to-goya]
+  technique_article_section: etching
   title:
     en: "The Painted Fox"
     uk: "Фарбований Лис"
@@ -128,6 +133,7 @@
 
 - id: krysia
   slug: krysia
+  related_work_ids: [homage-to-goya, cat-bacchus]
   title:
     en: "Krysia"
     uk: "Крися"
@@ -152,6 +158,8 @@
 
 - id: cat-samurai
   slug: cat-samurai
+  related_work_ids: [cat-bacchus, painted-fox]
+  technique_article_section: etching
   title:
     en: "Samurai Murchyk"
     uk: "Самурай Мурчик"
@@ -176,6 +184,7 @@
 
 - id: spider
   slug: spider
+  related_work_ids: [fenrirs-children, model-of-the-universe]
   title:
     en: "She-Spider"
     uk: "Павучиця"
@@ -199,6 +208,7 @@
 
 - id: skaudvile-post-office
   slug: skaudvile-post-office
+  related_work_ids: [painted-fox, homage-to-goya]
   title:
     en: "Skaudvilė Post Office"
     uk: "Пошта міста Скаудвіле"
@@ -226,6 +236,7 @@
 
 - id: sightseeing-tour
   slug: sightseeing-tour
+  related_work_ids: [le-carnaval-des-animaux, haste-makes-waste]
   title: { en: "Sightseeing Tour", uk: "Sightseeing Tour" }
   year: 2020
   technique: { en: "Etching and aquatint", uk: "Офорт і акватинта" }
@@ -247,6 +258,7 @@
 
 - id: le-carnaval-des-animaux
   slug: le-carnaval-des-animaux
+  related_work_ids: [sightseeing-tour, homage-to-goya]
   title: { en: "Le carnaval des animaux", uk: "Le carnaval des animaux" }
   year: 2020
   technique: { en: "Etching and aquatint", uk: "Офорт і акватинта" }
@@ -268,6 +280,7 @@
 
 - id: fenrirs-children
   slug: fenrirs-children
+  related_work_ids: [model-of-the-universe, spider]
   title: { en: "Fenrir's Children", uk: "Fenrir's Children" }
   year: 2019
   technique: { en: "Etching, aquatint and mezzotint", uk: "Офорт, акватинта й мецо-тинто" }
@@ -289,6 +302,7 @@
 
 - id: model-of-the-universe
   slug: model-of-the-universe
+  related_work_ids: [fenrirs-children, kotoroka]
   title:
     en: "Model of the Universe"
     uk: "Модель Всесвіту"
@@ -312,6 +326,7 @@
 
 - id: kotoroka
   slug: kotoroka
+  related_work_ids: [cat-samurai, model-of-the-universe]
   title: { en: "Kotoroka", uk: "Которока" }
   technique: { en: "Drypoint on plastic", uk: "Суха голка на пластику" }
   technique_code: "C4"
@@ -333,6 +348,8 @@
 
 - id: cat-bacchus
   slug: cat-bacchus
+  related_work_ids: [cat-samurai, krysia]
+  technique_article_section: etching
   title: { en: "Cat Bacchus", uk: "Кіт Бахус" }
   year: 2022
   technique: { en: "Etching", uk: "Офорт" }

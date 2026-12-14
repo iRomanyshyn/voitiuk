@@ -434,8 +434,20 @@ end.each do |page|
 end
 
 works = data.fetch("works", []) || []
+work_ids = works.map { |work| work["id"] }.to_set
 works.each do |work|
   id = work["id"] || "unknown"
+  if work.key?("related_work_ids")
+    related = work["related_work_ids"]
+    if related.is_a?(Array) && related.size.between?(1, 2)
+      error("Work #{id} has duplicate related works") unless related.uniq == related
+      related.each do |related_id|
+        error("Work #{id} has invalid related work #{related_id.inspect}") if related_id == id || !work_ids.include?(related_id)
+      end
+    else
+      error("Work #{id} must list one or two related work IDs")
+    end
+  end
   validate_asset(work["image"], "work #{id} image")
   validate_asset(work["thumbnail"], "work #{id} thumbnail")
   %w[en uk].each do |locale|
